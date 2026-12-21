@@ -60,7 +60,7 @@ def get_stats(users, workouts):
 
 # --- ЗАДАЧА 2: Анализ активности и типов тренировок ---
 
-# Обычная функция вместо lambda для сортировки пользователей
+
 def get_workouts_count(user):
     return len(user['workouts'])
 
@@ -175,7 +175,7 @@ def plot_charts(users, workouts):
         type_cals[t] = type_cals.get(t, 0) + w['calories']
         type_mins[t] = type_mins.get(t, 0) + w['duration']
 
-    # Ставим эффективность на первое место в списке — Python отсортирует по ней сам!
+    # Ставим эффективность на первое место в списке
     eff_list = []
     for t in type_cals:
         eff_val = type_cals[t] / type_mins[t]
@@ -196,7 +196,7 @@ def plot_charts(users, workouts):
     plt.show()
 
     # 4. Сравнительная диаграмма пользователей по калориям
-    # Ставим калории на первое место, чтобы сортировка работала без key и lambda
+    
     user_cals = []
     for u in users:
         c = sum(w['calories'] for w in u['workouts'])
